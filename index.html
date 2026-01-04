@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Birthday 🎂</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  color: white;
+  transition: background 2s ease, opacity 1.5s ease;
+}
+
+body.ending {
+  background: linear-gradient(135deg, #2c3e50, #000000);
+}
+
+.card {
+  width: 90%;
+  max-width: 420px;
+  padding: 28px;
+  border-radius: 20px;
+  backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.18);
+  text-align: center;
+  z-index: 2;
+}
+
+h1 {
+  font-size: 1.6rem;
+  margin-bottom: 12px;
+}
+
+#countdown {
+  font-size: 2.4rem;
+  margin: 12px 0;
+}
+
+.heart {
+  font-size: 4rem;
+  animation: beat 1s infinite;
+  margin: 16px 0;
+}
+
+@keyframes beat {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+}
+
+button {
+  margin-top: 20px;
+  padding: 14px 20px;
+  font-size: 1rem;
+  border-radius: 30px;
+  border: none;
+  background: white;
+  color: #ff5f7e;
+  font-weight: bold;
+}
+
+.hidden {
+  display: none;
+}
+
+#msg {
+  text-align: left;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-top: 20px;
+  white-space: pre-wrap;
+}
+
+.signature {
+  margin-top: 26px;
+  font-size: 0.9rem;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+
+.tap {
+  position: fixed;
+  bottom: 14px;
+  width: 100%;
+  text-align: center;
+  font-size: 0.75rem;
+  opacity: 0;
+  color: rgba(255,255,255,0.8);
+  transition: opacity 2s ease;
+}
+
+/* falling hearts & sakura */
+.fall {
+  position: fixed;
+  top: -10%;
+  font-size: 1.2rem;
+  animation: fall linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(120vh);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Happy Birthday Phinjo~ 🎂</h1>
+  <div id="countdown">3</div>
+  <div class="heart">❤️</div>
+  <button id="secretBtn">Click for a secret</button>
+  <div id="msg" class="hidden"></div>
+  <div id="signature" class="signature">
+    From,<br>
+    Phinjo’s mommy Jiyeon
+  </div>
+</div>
+
+<div id="tap" class="tap">Tap to close</div>
+
+<script>
+/* vibration */
+if (navigator.vibrate) navigator.vibrate(200);
+
+/* countdown */
+let count = 3;
+const cd = document.getElementById("countdown");
+const timer = setInterval(() => {
+  count--;
+  cd.textContent = count;
+  if (count === 0) {
+    clearInterval(timer);
+    cd.textContent = "🎉";
+  }
+}, 1000);
+
+/* falling hearts & sakura */
+function spawn(symbol) {
+  const el = document.createElement("div");
+  el.className = "fall";
+  el.textContent = symbol;
+  el.style.left = Math.random() * 100 + "vw";
+  el.style.animationDuration = 6 + Math.random() * 6 + "s";
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 12000);
+}
+
+setInterval(() => spawn("❤️"), 400);
+setInterval(() => spawn("🌸"), 700);
+
+/* secret message */
+const text = `It’s your birthday today, so I decided to write you a letter.
+I don’t know if you remember it clearly, but we first met on February 15th. On HelloTalk.
+What’s funny is, now that I think about it, I barely remember it myself lol.
+
+But I randomly went back and looked at our old chats after a long time,
+and it turns out you were the one who messaged me first.
+I guess that was the start of us.
+
+The time we actually became aware of each other was probably March 15th—the date you remember.
+Looking back, that’s almost a whole month later lol.
+Before that, we really had zero interest in each other.
+We were basically just passerby #1 and #2.
+
+Then April 28th.
+The day I remember as when our relationship actually became something real.
+To be honest, even before that, I didn’t really get how you felt about me.
+I just thought you were a cute kid joking around and flirting for fun.
+I figured you were just open-minded or something.
+I seriously never thought we’d end up dating lol.
+
+But thinking about it now, what’s actually funny is this—
+I was talking to you all night, then going to school in the morning,
+texting you whenever I got the chance at school,
+re-reading our conversations while you were asleep,
+and even at the academy—when I definitely wasn’t supposed to lol—
+I was secretly talking to you nonstop.
+
+I still don’t know how I managed to do all that.
+The only explanation is that I was already falling for you.
+There’s really no other way to explain it.
+
+Back then, I barely slept.
+No, actually—I didn’t sleep at all lol.
+Falling asleep in the middle of DMing you happened more times than I can count.
+
+Now it’s almost been a year.
+Time really flies.
+We don’t have the same kind of free time we used to,
+and we’re both busy with our own lives, so we don’t talk as much anymore.
+But even so, I was happy.
+
+Whether it was casual check-ins, random nonsense,
+or you talking about things that were hard for you.
+And even if it’s not every day,
+thank you for always replying to my messages despite being busy.
+I mean that. Truly.
+
+This might sound random to say now, but honestly—
+I’m not actually that good of a person.
+The version of me you saw at first was probably just coincidence.
+I’m kind of cold, rude, and annoying, to be real lol.
+If you asked my friends about me,
+they’d smile awkwardly and go, “Yeah… they’re nice, I guess.”
+Those idiots, seriously lol.
+
+But for some reason, it was different with you.
+Spending time, money, and emotions on someone like this—
+that was a first for me.
+I’ve always valued those things more than anything else,
+so even I didn’t expect myself to be like this.
+
+Ugh, whatever.
+I guess I just wanted to dig up some memories for once.
+Do you remember all this too? lol
+
+You know, the vibe I felt when I was with you back then
+was like neon lights.
+So vivid. So hard to forget.
+Even while studying for exams,
+or walking home late after academy,
+seeing all those colorful lights—
+they’d randomly make me think of you.
+
+So yeah, in one sentence—
+my 2025 was you, idiot.
+
+Thank you for being my 2025.
+And now that 2026 has started,
+happy birthday—seriously—and congrats on becoming an adult.
+I’m still a minor for now lol,
+but I hope you achieve everything you want,
+and that this birthday becomes a turning point in your life.
+
+I love you`;
+
+document.getElementById("secretBtn").onclick = () => {
+  const msg = document.getElementById("msg");
+  msg.classList.remove("hidden");
+  document.getElementById("secretBtn").style.display = "none";
+
+  let i = 0;
+  function type() {
+    let speed = text.slice(i).startsWith("I love you") ? 180 : 40;
+    msg.textContent += text[i];
+    i++;
+    if (i < text.length) {
+      setTimeout(type, speed);
+    } else {
+      endScene();
+    }
+  }
+  type();
+};
+
+/* ending */
+function endScene() {
+  setTimeout(() => {
+    document.body.classList.add("ending");
+
+    setTimeout(() => {
+      document.getElementById("signature").style.opacity = "1";
+    }, 1200);
+
+    setTimeout(() => {
+      document.getElementById("tap").style.opacity = "1";
+    }, 2600);
+  }, 800);
+}
+
+/* tap to close */
+document.body.addEventListener("click", () => {
+  document.body.style.opacity = "0";
+});
+</script>
+
+</body>
+</html>
